@@ -37,26 +37,38 @@ if(f){f.addEventListener('submit',function(e){
 var intro=document.querySelector('.intro');
 if(intro){setTimeout(function(){intro.remove();},2800);}
 
-// uvodna slika: vsakih 8 sekund počasen prehod; puščici za ročno premikanje naprej in nazaj
+// uvodna slika: vsakih 8 sekund počasen prehod
 (function(){
   var hero=document.querySelector('.hero'); if(!hero)return;
-  var s=hero.querySelectorAll('.slide'),t=hero.querySelector('.hero-t'),n=hero.querySelector('.hero-n'),cats=hero.querySelectorAll('.hero-tag a');
-  if(s.length<2||!t)return;
+  var s=hero.querySelectorAll('.slide'),cats=hero.querySelectorAll('.hero-tag a');
+  if(s.length<2)return;
   var i=0,timer,CAS=8000;
-  function dve(x){return (x<10?'0':'')+x;}
   function pojdi(k){
     s[i].classList.remove('on');i=(k+s.length)%s.length;s[i].classList.add('on');
     var c=+s[i].dataset.cat;cats.forEach(function(a,j){a.classList.toggle('on',j===c);});
-    n.textContent=dve(i+1)+' / '+dve(s.length);
-    t.classList.add('out');
-    var zdaj=i;setTimeout(function(){if(zdaj!==i)return;t.dataset.i18n=s[i].dataset.cap;t.textContent=T(s[i].dataset.cap);t.classList.remove('out');},500);
   }
   function zacni(){clearInterval(timer);timer=setInterval(function(){pojdi(i+1);},CAS);}
-  hero.querySelector('.hero-prev').addEventListener('click',function(){pojdi(i-1);zacni();});
-  hero.querySelector('.hero-next').addEventListener('click',function(){pojdi(i+1);zacni();});
   // poteg s prstom na telefonu
   var x0=null;
   hero.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
   hero.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){pojdi(dx<0?i+1:i-1);zacni();}},{passive:true});
   zacni();
 })();
+
+// izbira jezika: en gumb, ob kliku se odpre seznam
+document.querySelectorAll('.lang-dd').forEach(function(d){
+  var b=d.querySelector('.lang-cur');
+  b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+});
+document.addEventListener('click',function(e){
+  document.querySelectorAll('.lang-dd.open').forEach(function(d){if(!d.contains(e.target)){d.classList.remove('open');d.querySelector('.lang-cur').setAttribute('aria-expanded','false');}});
+  document.querySelectorAll('.has-sub.open').forEach(function(d){if(!d.contains(e.target))d.classList.remove('open');});
+});
+
+// meni Projekti: na zaslonu na dotik prvi dotik odpre podmeni, drugi odpre stran
+document.querySelectorAll('.has-sub>a.link').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var d=a.parentNode;
+    if(window.matchMedia('(hover:none)').matches&&!d.classList.contains('open')&&window.innerWidth>1100){e.preventDefault();d.classList.add('open');}
+  });
+});

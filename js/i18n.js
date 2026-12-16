@@ -36,7 +36,12 @@ var I18N={
   "team.label": "kdo smo",
   "team.title": "Pet ljudi, ena dolina",
   "team.quote": "Kot oblikovalkam ozelenitve in domačinkam nam je poseben užitek spremljati, kako zasaditev živi v objemu burje.",
-  "team.lead": "vodja",
+  "team.lead": "odgovorna vodja",
+  "ab.ext": "zunanji sodelavci",
+  "ext.f": "zunanja sodelavka",
+  "ext.m": "zunanji sodelavec",
+  "deg.abs": "absolventka krajinske arhitekture",
+  "lang.btn": "Izberi jezik",
   "team.btn": "Spoznaj ekipo",
   "team.cap": "Tina Lipovž in Veronika Žorž",
   "ref.label": "reference",
@@ -144,7 +149,12 @@ var I18N={
   "team.label": "who we are",
   "team.title": "Five people, one valley",
   "team.quote": "As the designers of the planting and as locals, it is a special joy for us to watch it live in the embrace of the bora.",
-  "team.lead": "lead",
+  "team.lead": "head of studio",
+  "ab.ext": "external collaborators",
+  "ext.f": "external collaborator",
+  "ext.m": "external collaborator",
+  "deg.abs": "landscape architecture graduate student",
+  "lang.btn": "Choose language",
   "team.btn": "Meet the team",
   "team.cap": "Tina Lipovž and Veronika Žorž",
   "ref.label": "references",
@@ -252,7 +262,12 @@ var I18N={
   "team.label": "wer wir sind",
   "team.title": "Fünf Menschen, ein Tal",
   "team.quote": "Als Gestalterinnen der Begrünung und als Einheimische ist es uns eine besondere Freude zu sehen, wie die Bepflanzung in der Umarmung der Bora lebt.",
-  "team.lead": "Leitung",
+  "team.lead": "verantwortliche Leitung",
+  "ab.ext": "externe Mitarbeiter",
+  "ext.f": "externe Mitarbeiterin",
+  "ext.m": "externer Mitarbeiter",
+  "deg.abs": "Absolventin der Landschaftsarchitektur",
+  "lang.btn": "Sprache wählen",
   "team.btn": "Das Team kennenlernen",
   "team.cap": "Tina Lipovž und Veronika Žorž",
   "ref.label": "referenzen",
@@ -361,6 +376,11 @@ var I18N={
   "team.title": "Cinque persone, una valle",
   "team.quote": "Come progettiste del verde e come abitanti del luogo, è per noi un piacere speciale vedere come le piante vivono nell’abbraccio della bora.",
   "team.lead": "responsabile",
+  "ab.ext": "collaboratori esterni",
+  "ext.f": "collaboratrice esterna",
+  "ext.m": "collaboratore esterno",
+  "deg.abs": "laureanda in architettura del paesaggio",
+  "lang.btn": "Scegli la lingua",
   "team.btn": "Conosci il team",
   "team.cap": "Tina Lipovž e Veronika Žorž",
   "ref.label": "referenze",
@@ -440,7 +460,8 @@ function setLang(l,save){
   LANG=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=T(e.dataset.i18n);});
   document.querySelectorAll('[data-i18n-label]').forEach(function(e){e.setAttribute('aria-label',T(e.dataset.i18nLabel));});
-  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
+  document.querySelectorAll('.lang button[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');b.hidden=b.dataset.lang===l&&!!b.closest('.lang-menu');});
+  document.querySelectorAll('.lang-cur').forEach(function(b){b.textContent=l.toUpperCase();});
   var k=document.body.dataset.titleKey;if(k)document.title='Studio Nua - '+T(k);
   if(save){try{localStorage.setItem('nuaLang',l);}catch(e){}}
 }
@@ -448,6 +469,6 @@ function setLang(l,save){
   var l='sl';
   try{l=localStorage.getItem('nuaLang')||'sl';}catch(e){}
   var q=/[?&]lang=(sl|en|de|it)/.exec(location.search);if(q)l=q[1];
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true);});});
+  document.querySelectorAll('.lang button[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true);var d=b.closest('.lang-dd');if(d){d.classList.remove('open');d.querySelector('.lang-cur').setAttribute('aria-expanded','false');}});});
   setLang(l,!!q);
 })();
