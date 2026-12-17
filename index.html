@@ -15,6 +15,7 @@
   <script>try{if(sessionStorage.getItem('nuaIntro'))document.documentElement.className='no-intro';sessionStorage.setItem('nuaIntro','1');}catch(e){}</script>
 </head>
 <body class="home" data-title-key="nav.index">
+<script>try{var v=(/[?&]v=(1|2)/.exec(location.search)||[])[1]||localStorage.getItem("nuaVer");if(v==="2")document.body.classList.add("v2");}catch(e){}</script>
 <div class="intro" aria-hidden="true"><div><img src="images/logo.png" alt=""><span>studio</span></div></div>
 <div class="wrap">
   <header class="site-header">
@@ -54,6 +55,7 @@
     </section>
   </main>
 </div>
+<div class="ver" role="group" aria-label="Verzija prve strani"><button type="button" data-ver="1" aria-pressed="true">Verzija 1</button><button type="button" data-ver="2" aria-pressed="false">Verzija 2</button></div>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>

@@ -280,3 +280,19 @@ h1,h2,h3{font-weight:200;margin:0;letter-spacing:.01em}
 .team-row .degree{margin:0;font-size:14px}
 @media (max-width:1100px){.team-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.team-row{grid-template-columns:1fr 1fr}}
+
+/* verzija 2 prve strani: bela glava nad sliko */
+.home.v2 .site-header{position:relative;background:#fff;padding:22px 40px}
+.home.v2 .nav>a.link,.home.v2 .nav>.has-sub>a.link,.home.v2 .lang-cur{color:#2b2320;font-weight:300;text-shadow:none}
+.home.v2 .nav>a.link.active{color:#a0583c;font-weight:400}
+.home.v2 .nav>a.link:hover,.home.v2 .nav>.has-sub>a.link:hover{color:#a0583c;opacity:1}
+.home.v2 .hamburger i{background:#2b2320}
+.home.v2 .hero{height:calc(100svh - var(--hh,140px))}
+.home.v2 .hero::before{display:none}
+@media (max-width:1100px){.home.v2 .site-header{padding:16px 20px}.home.v2 .nav.open{background:#fff;padding:8px 0}}
+
+/* gumb za preklop med verzijama */
+.ver{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;background:#2b2320;border-radius:999px;padding:4px;box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
+.ver button{font:inherit;font-size:14px;letter-spacing:.04em;color:#fff;background:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.ver button[aria-pressed="true"]{background:#fff;color:#2b2320;font-weight:400}
+.ver button:focus-visible{outline:2px solid #a0583c;outline-offset:2px}
