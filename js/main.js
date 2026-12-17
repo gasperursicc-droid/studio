@@ -40,12 +40,12 @@ if(intro){setTimeout(function(){intro.remove();},2800);}
 // uvodna slika: vsakih 8 sekund počasen prehod
 (function(){
   var hero=document.querySelector('.hero'); if(!hero)return;
-  var s=hero.querySelectorAll('.slide'),cats=hero.querySelectorAll('.hero-tag a');
+  var s=hero.querySelectorAll('.slide'),ln=hero.querySelector('.hero-link');
   if(s.length<2)return;
   var i=0,timer,CAS=8000;
   function pojdi(k){
     s[i].classList.remove('on');i=(k+s.length)%s.length;s[i].classList.add('on');
-    var c=+s[i].dataset.cat;cats.forEach(function(a,j){a.classList.toggle('on',j===c);});
+    if(ln&&s[i].dataset.href)ln.href=s[i].dataset.href;
   }
   function zacni(){clearInterval(timer);timer=setInterval(function(){pojdi(i+1);},CAS);}
   // poteg s prstom na telefonu
