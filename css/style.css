@@ -256,3 +256,27 @@ h1,h2,h3{font-weight:200;margin:0;letter-spacing:.01em}
 .hero-link:focus-visible{outline:2px solid #fff;outline-offset:-6px}
 .hero-text{pointer-events:none}
 .site-header+main .hero{margin-bottom:0}
+
+/* prva stran: slika čez cel zaslon, meni na sliki */
+.home>.wrap{max-width:none;padding:0}
+.home .site-header{position:absolute;top:0;left:0;right:0;z-index:5;padding:28px 40px}
+.home .nav>a.link,.home .nav>.has-sub>a.link,.home .lang-cur{color:#fff;font-weight:400;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.home .nav>a.link:hover,.home .nav>.has-sub>a.link:hover{color:#fff;opacity:.75}
+.home .hamburger i{background:#fff}
+.home .hero{height:100vh;height:100svh;min-height:480px}
+.home .hero::before{content:"";position:absolute;left:0;right:0;top:0;height:180px;z-index:1;background:linear-gradient(180deg,rgba(43,35,32,.35),rgba(43,35,32,0));pointer-events:none}
+.home .hero-text{padding:0 40px 48px}
+@media (max-width:1100px){.home .site-header{padding:18px 20px}.home .nav.open{background:rgba(43,35,32,.82);padding:12px 16px;margin-top:8px}.home .hero-text{padding:0 20px 36px}}
+
+/* projekti: samo slike */
+.proj-grid{gap:10px}
+.proj-grid a{aspect-ratio:4/3}
+.proj-grid .cap{font-size:16px}
+
+/* ekipa: vsi v eni vrsti */
+.team-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.team-row .photo,.team-row .ph-img{aspect-ratio:3/4;margin-bottom:16px}
+.team-row .kicker{display:block;margin:4px 0 4px;font-size:12px}
+.team-row .degree{margin:0;font-size:14px}
+@media (max-width:1100px){.team-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.team-row{grid-template-columns:1fr 1fr}}
