@@ -297,3 +297,18 @@ h1,h2,h3{font-weight:200;margin:0;letter-spacing:.01em}
 .footer-grid .f-end{text-align:left;justify-self:start}
 .site-footer .f-end .social,.site-footer .f-end .lang{justify-content:flex-start}
 .site-footer .f-end .lang{margin:26px 0 0 -7px}
+/* noga: vse vrstice na skupni mreži 28 px, da se stolpci poravnajo */
+.site-footer .footer-grid{--r:28px;align-items:start}
+.footer-grid p,.footer-grid h3{margin:0;line-height:var(--r)}
+.footer-grid h3{height:var(--r)}
+.footer-grid .f-co{padding-top:var(--r)}
+.footer-grid .f-gap,.site-footer .f-end .lang{margin-top:var(--r)}
+.site-footer .f-end .social{height:calc(var(--r)*2);align-items:center}
+.site-footer .f-end .lang{height:var(--r);align-items:center}
+.site-footer .f-end .lang button{padding-top:0;padding-bottom:0;line-height:var(--r)}
+/* glava poravnana z nogo: enak odmik od roba */
+body>.wrap{max-width:none;padding-left:0;padding-right:0}
+body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
+.site-header,.home .site-header{padding-left:clamp(20px,13vw,190px);padding-right:clamp(20px,13vw,190px)}
+.home>.wrap>main{max-width:none;padding:0}
+.home .hero-text{padding-left:clamp(20px,13vw,190px);padding-right:clamp(20px,13vw,190px)}
