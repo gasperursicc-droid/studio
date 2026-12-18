@@ -73,18 +73,3 @@ document.querySelectorAll('.has-sub>a.link').forEach(function(a){
   });
 });
 
-// prva stran: preklop med verzijo 1 (meni na sliki) in verzijo 2 (bela glava)
-(function(){
-  var g=document.querySelector('.ver');if(!g)return;
-  var b=document.body,h=document.querySelector('.site-header');
-  function vis(){b.style.setProperty('--hh',h.offsetHeight+'px');}
-  function nastavi(v,shrani){
-    b.classList.toggle('v2',v==='2');
-    g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.ver===v?'true':'false');});
-    vis();
-    if(shrani){try{localStorage.setItem('nuaVer',v);}catch(e){}}
-  }
-  g.querySelectorAll('button').forEach(function(x){x.addEventListener('click',function(){nastavi(x.dataset.ver,true);});});
-  window.addEventListener('resize',vis);
-  nastavi(b.classList.contains('v2')?'2':'1',false);
-})();
