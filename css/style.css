@@ -296,3 +296,15 @@ h1,h2,h3{font-weight:200;margin:0;letter-spacing:.01em}
 .ver button{font:inherit;font-size:14px;letter-spacing:.04em;color:#fff;background:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .ver button[aria-pressed="true"]{background:#fff;color:#2b2320;font-weight:400}
 .ver button:focus-visible{outline:2px solid #a0583c;outline-offset:2px}
+
+/* noga 18. 12.: leva poravnava ~5 cm od roba, sledite nam in jezik desno */
+.site-footer .footer-grid{max-width:none;padding-left:clamp(20px,13vw,190px);padding-right:clamp(20px,13vw,190px);grid-template-columns:1fr 1fr 1fr;align-items:start}
+.footer-grid .f-gap{margin-top:26px}
+.footer-grid .f-end{text-align:right;justify-self:end}
+.site-footer .f-end .social{justify-content:flex-end}
+.site-footer .f-end .lang{margin:26px -7px 0 0;justify-content:flex-end}
+@media (max-width:1100px){.site-footer .footer-grid{grid-template-columns:1fr 1fr}.footer-grid .f-end{grid-column:1/-1}}
+@media (max-width:560px){.site-footer .footer-grid{grid-template-columns:1fr}.footer-grid .f-end{text-align:left;justify-self:start}.site-footer .f-end .social,.site-footer .f-end .lang{justify-content:flex-start}.site-footer .f-end .lang{margin:26px 0 0 -7px}}
+/* manjši moto */
+.hero-text h1{font-size:clamp(30px,4.2vw,58px)}
+.kicker.up{text-transform:none;letter-spacing:.12em}
