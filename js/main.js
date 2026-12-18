@@ -73,3 +73,15 @@ document.querySelectorAll('.has-sub>a.link').forEach(function(a){
   });
 });
 
+
+// predogled: preklop med opcijo menija A in B
+(function(){
+  var g=document.querySelector('.mopt');if(!g)return;
+  function nastavi(m,shrani){
+    document.body.classList.toggle('menu-a',m==='a');document.body.classList.toggle('menu-b',m==='b');
+    g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.m===m?'true':'false');});
+    if(shrani){try{localStorage.setItem('nuaMeni',m);}catch(e){}}
+  }
+  g.querySelectorAll('button').forEach(function(x){x.addEventListener('click',function(){nastavi(x.dataset.m,true);});});
+  nastavi(document.body.classList.contains('menu-b')?'b':'a',false);
+})();

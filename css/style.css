@@ -312,3 +312,22 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 .site-header,.home .site-header{padding-left:clamp(20px,13vw,190px);padding-right:clamp(20px,13vw,190px)}
 .home>.wrap>main{max-width:none;padding:0}
 .home .hero-text{padding-left:clamp(20px,13vw,190px);padding-right:clamp(20px,13vw,190px)}
+
+/* noga zložena ob levi strani */
+.site-footer .footer-grid{grid-template-columns:repeat(3,max-content);justify-content:start;column-gap:clamp(48px,7vw,110px)}
+@media (max-width:900px){.site-footer .footer-grid{grid-template-columns:repeat(2,max-content)}.footer-grid .f-end{grid-column:auto}}
+@media (max-width:560px){.site-footer .footer-grid{grid-template-columns:1fr}}
+
+/* meni opcija A: meni levo, takoj ob logu */
+@media (min-width:1101px){
+.menu-a .site-header{justify-content:flex-start;gap:56px}
+/* meni opcija B: logo zgoraj, meni pod njim, poravnan levo */
+.menu-b .site-header{flex-direction:column;align-items:flex-start;gap:18px}
+.menu-b .nav{margin-left:0}
+.menu-b .sub{left:0}
+}
+/* gumb za preklop opcij menija (samo predogled) */
+.mopt{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;background:#2b2320;border-radius:999px;padding:4px;box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
+.mopt button{font:inherit;font-size:14px;color:#fff;background:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.mopt button[aria-pressed="true"]{background:#fff;color:#2b2320;font-weight:400}
+.home.menu-b .hero::before{height:280px;background:linear-gradient(180deg,rgba(43,35,32,.45),rgba(43,35,32,0))}
