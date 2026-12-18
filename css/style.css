@@ -293,3 +293,7 @@ h1,h2,h3{font-weight:200;margin:0;letter-spacing:.01em}
 /* manjši moto */
 .hero-text h1{font-size:clamp(30px,4.2vw,58px)}
 .kicker.up{text-transform:none;letter-spacing:.12em}
+/* noga 18. 12. popravek: tudi sledite nam in jezik levo */
+.footer-grid .f-end{text-align:left;justify-self:start}
+.site-footer .f-end .social,.site-footer .f-end .lang{justify-content:flex-start}
+.site-footer .f-end .lang{margin:26px 0 0 -7px}
