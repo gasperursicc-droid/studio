@@ -340,3 +340,4 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 .pd-body .data div{grid-template-columns:150px 1fr}
 .site-footer .footer-grid{column-gap:clamp(32px,3.5vw,56px)}
 .footer-grid .f-co{padding-top:0}
+@media (min-width:901px){.menu-a .site-footer .footer-grid{column-gap:clamp(56px,7vw,120px)}.menu-b .site-footer .footer-grid{column-gap:clamp(24px,2.2vw,36px)}}
