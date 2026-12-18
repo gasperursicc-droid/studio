@@ -331,3 +331,10 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 .mopt button{font:inherit;font-size:14px;color:#fff;background:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .mopt button[aria-pressed="true"]{background:#fff;color:#2b2320;font-weight:400}
 .home.menu-b .hero::before{height:280px;background:linear-gradient(180deg,rgba(43,35,32,.45),rgba(43,35,32,0))}
+
+/* stran projekta: besedilo poravnano s fotografijo levo in desno */
+.pd-body{max-width:none;margin:0;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.pd-text p{max-width:none}
+.pd-back{margin:64px 0 0;padding-top:24px;border-top:1px solid #e6dfd8}
+.pd-back a{font-size:15px;letter-spacing:.06em;color:#a0583c}
+.pd-body .data div{grid-template-columns:150px 1fr}
