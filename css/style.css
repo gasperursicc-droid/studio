@@ -274,7 +274,7 @@ h1,h2,h3{font-weight:200;margin:0;letter-spacing:.01em}
 .proj-grid .cap{font-size:16px}
 
 /* ekipa: vsi v eni vrsti */
-.team-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.team-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 .team-row .photo,.team-row .ph-img{aspect-ratio:3/4;margin-bottom:16px}
 .team-row .kicker{display:block;margin:4px 0 4px;font-size:12px}
 .team-row .degree{margin:0;font-size:14px}
