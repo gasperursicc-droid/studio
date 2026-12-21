@@ -363,3 +363,4 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 .mopt{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;background:#2b2320;border-radius:999px;padding:4px;box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
 .mopt button{font:inherit;font-size:14px;color:#fff;background:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .mopt button[aria-pressed="true"]{background:#fff;color:#2b2320;font-weight:400}
+@media (min-width:1101px){.menu-b .sub{padding-left:38px}}
