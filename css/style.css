@@ -376,3 +376,5 @@ body>.wrap>main{max-width:none;padding-left:clamp(20px,13vw,190px);padding-right
 .pd-press b{font-weight:400}
 .pd-press span{font-size:13px;letter-spacing:.08em;color:#a0583c}
 .pd-press a:hover b{color:#a0583c}
+/* 21. 12.: prostor pred nogo (namesto povezave Na vrh) */
+body:not(.home)>.wrap>main{padding-bottom:clamp(72px,9vw,128px)}
