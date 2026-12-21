@@ -85,3 +85,28 @@ document.querySelectorAll('.has-sub>a.link').forEach(function(a){
   g.querySelectorAll('button').forEach(function(x){x.addEventListener('click',function(){nastavi(x.dataset.m,true);});});
   nastavi(document.body.classList.contains('menu-b')?'b':'a',false);
 })();
+
+// projekt: klik na sliko jo poveča, puščice in poteg za premik med slikami
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('.pd-hero img,.pd-gallery img'));
+  if(!imgs.length)return;
+  var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+  lb.innerHTML='<img alt=""><button type="button" class="lb-x" aria-label="Zapri">&times;</button>'+
+    '<button type="button" class="lb-p" aria-label="Prejšnja">&#8249;</button><button type="button" class="lb-n" aria-label="Naslednja">&#8250;</button><span class="lb-c"></span>';
+  document.body.appendChild(lb);
+  var big=lb.querySelector('img'),cnt=lb.querySelector('.lb-c'),i=0;
+  function kaz(k){i=(k+imgs.length)%imgs.length;big.src=imgs[i].currentSrc||imgs[i].src;big.alt=imgs[i].alt;cnt.textContent=(i+1)+' / '+imgs.length;}
+  function odpri(k){kaz(k);lb.classList.add('on');document.documentElement.style.overflow='hidden';}
+  function zapri(){lb.classList.remove('on');document.documentElement.style.overflow='';}
+  imgs.forEach(function(im,k){im.style.cursor='zoom-in';im.addEventListener('click',function(){odpri(k);});});
+  lb.querySelector('.lb-x').addEventListener('click',zapri);
+  lb.querySelector('.lb-p').addEventListener('click',function(e){e.stopPropagation();kaz(i-1);});
+  lb.querySelector('.lb-n').addEventListener('click',function(e){e.stopPropagation();kaz(i+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)zapri();});
+  if(imgs.length<2)lb.classList.add('one');
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')zapri();else if(e.key==='ArrowLeft')kaz(i-1);else if(e.key==='ArrowRight')kaz(i+1);});
+  var x0=null;
+  lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)kaz(dx<0?i+1:i-1);},{passive:true});
+})();
