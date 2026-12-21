@@ -324,3 +324,10 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 @media (min-width:1101px){.footer-grid .f-end{justify-self:end;text-align:left}}
 /* noga: podatki + kje smo skupaj levo, sledite nam ob desnem robu */
 @media (min-width:1101px){.site-footer .footer-grid{grid-template-columns:max-content max-content 1fr;column-gap:80px}}
+/* noga kot pravokotnik: stolpci se začnejo in končajo v isti vrsti */
+@media (min-width:1101px){
+.site-footer .footer-grid{align-items:stretch}
+.footer-grid .f-co,.footer-grid .f-end{display:flex;flex-direction:column}
+.footer-grid .f-co{justify-content:space-between}
+.site-footer .f-end .lang{margin-top:auto}
+}
