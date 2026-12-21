@@ -346,3 +346,8 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 .footer-grid .f-co{justify-content:flex-start}
 .footer-grid .f-co p:nth-child(2),.footer-grid .f-co p:nth-child(3){margin-top:12px}
 }
+/* ID in matična spodaj poravnana z info@studionua.si; manj prostora med kje smo in kontakt */
+@media (min-width:1101px){
+.footer-grid .f-co p:nth-child(3){margin-top:auto}
+.footer-grid .f-mid .f-gap{margin-top:12px}
+}
