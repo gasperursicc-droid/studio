@@ -351,16 +351,15 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 .footer-grid .f-co p:nth-child(3){margin-top:auto}
 .footer-grid .f-mid .f-gap{margin-top:12px}
 }
-/* podmeni – opcija A: prosojno belo ozadje, zaobljeni robovi */
-.menu-a .sub{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:0;border-radius:10px}
-/* podmeni – opcija B: samo besedilo kot glavni meni, brez ozadja */
+/* podmeni: samo besedilo kot glavni meni, brez ozadja, zamik v desno */
 @media (min-width:1101px){
-.menu-b .sub{background:none;box-shadow:none;border:0;padding:6px 22px 0;min-width:0;white-space:nowrap}
-.home.menu-b .sub a.link{color:#fff;font-weight:400;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}
-.home.menu-b .sub a.link:hover{opacity:.75}
+.sub{background:none;box-shadow:none;border:0;padding:6px 22px 0;min-width:0;white-space:nowrap}
+.home .sub a.link{color:#fff;font-weight:400;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}
+.home .sub a.link:hover{opacity:.75}
 }
-/* gumb za preklop podmenija (samo predogled) */
-.mopt{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;background:#2b2320;border-radius:999px;padding:4px;box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
-.mopt button{font:inherit;font-size:14px;color:#fff;background:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
-.mopt button[aria-pressed="true"]{background:#fff;color:#2b2320;font-weight:400}
-@media (min-width:1101px){.menu-b .sub{padding-left:38px}}
+@media (min-width:1101px){.sub{padding-left:38px}}
+/* manjše besedilo v nogi */
+.site-footer .footer-grid{font-size:15px}
+.site-footer .lang button{font-size:13px}
+/* vsebina strani (mreža projektov) poravnana z logotipom in nogo */
+body>.wrap>main{max-width:none;padding-left:clamp(20px,13vw,190px);padding-right:clamp(20px,13vw,190px)}
