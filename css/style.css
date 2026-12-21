@@ -331,3 +331,12 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 .footer-grid .f-co{justify-content:space-between}
 .site-footer .f-end .lang{margin-top:auto}
 }
+/* desni stolpec noge: obojestranska poravnava (vse vrstice enako široke) */
+@media (min-width:1101px){
+.footer-grid .f-end{width:max-content}
+.site-footer .f-end .social{justify-content:space-between;width:100%}
+.site-footer .f-end .lang{justify-content:space-between;width:100%;margin-left:0}
+.site-footer .f-end .lang button{padding-left:0;padding-right:0}
+.site-footer .f-end .social,.site-footer .f-end .lang{width:auto}
+.footer-grid .f-end h3{margin-right:-.24em}
+}
