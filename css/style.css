@@ -363,3 +363,16 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 .site-footer .lang button{font-size:13px}
 /* vsebina strani (mreža projektov) poravnana z logotipom in nogo */
 body>.wrap>main{max-width:none;padding-left:clamp(20px,13vw,190px);padding-right:clamp(20px,13vw,190px)}
+
+/* 21. 12.: izbira jezika brez ozadja, kot podmeni */
+.lang-menu{background:none;box-shadow:none;border:0;padding:4px 0 0}
+.lang-menu button{text-align:inherit}
+.home .lang-menu button{color:#fff;font-weight:400;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}
+.home .lang-menu button:hover{opacity:.75}
+/* 21. 12.: povezava do objave pod opisom projekta */
+.pd-press{margin-top:1.8em;padding-top:18px;border-top:1px solid #e6dfd8;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.pd-press .kicker{display:block;width:100%;margin:0 0 2px;font-size:12px;letter-spacing:.12em;color:#8a7f78}
+.pd-press a{display:contents;color:inherit}
+.pd-press b{font-weight:400}
+.pd-press span{font-size:13px;letter-spacing:.08em;color:#a0583c}
+.pd-press a:hover b{color:#a0583c}
