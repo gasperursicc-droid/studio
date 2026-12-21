@@ -340,3 +340,4 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 .site-footer .f-end .social,.site-footer .f-end .lang{width:auto}
 .footer-grid .f-end h3{margin-right:-.24em}
 }
+@media (min-width:1101px){.site-footer .f-end .lang{margin-top:10px}}
