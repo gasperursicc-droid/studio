@@ -341,3 +341,8 @@ body>.wrap>main{max-width:1290px;margin:0 auto;padding:0 20px}
 .footer-grid .f-end h3{margin-right:-.24em}
 }
 @media (min-width:1101px){.site-footer .f-end .lang{margin-top:10px}}
+/* levi stolpec noge: ime / naslov / DDV+matična, manjši enaki razmiki */
+@media (min-width:1101px){
+.footer-grid .f-co{justify-content:flex-start}
+.footer-grid .f-co p:nth-child(2),.footer-grid .f-co p:nth-child(3){margin-top:12px}
+}
